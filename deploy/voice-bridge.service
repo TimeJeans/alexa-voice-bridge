@@ -1,0 +1,29 @@
+[Unit]
+Description=Voice Bridge (Alexa skill backend and PC media hub)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=voicebridge
+Group=voicebridge
+EnvironmentFile=/etc/voice-bridge.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/voice-bridge
+ExecStart=/opt/voice-bridge/.venv/bin/python -m voicebridge.main
+StateDirectory=voice-bridge
+Restart=on-failure
+RestartSec=5
+# exit 78 = bad or missing settings: restarting would not help
+RestartPreventExitStatus=78
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

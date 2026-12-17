@@ -1,0 +1,1149 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "voice bridge",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PreviousIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AskWhatIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "what {query}"
+          ]
+        },
+        {
+          "name": "AskWhatsIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "what's {query}"
+          ]
+        },
+        {
+          "name": "AskWhoIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "who {query}"
+          ]
+        },
+        {
+          "name": "AskWhosIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "who's {query}"
+          ]
+        },
+        {
+          "name": "AskWhereIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "where {query}"
+          ]
+        },
+        {
+          "name": "AskWheresIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "where's {query}"
+          ]
+        },
+        {
+          "name": "AskWhenIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "when {query}"
+          ]
+        },
+        {
+          "name": "AskWhensIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "when's {query}"
+          ]
+        },
+        {
+          "name": "AskWhyIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "why {query}"
+          ]
+        },
+        {
+          "name": "AskHowIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "how {query}"
+          ]
+        },
+        {
+          "name": "AskHowsIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "how's {query}"
+          ]
+        },
+        {
+          "name": "AskWhichIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "which {query}"
+          ]
+        },
+        {
+          "name": "AskIsIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "is {query}"
+          ]
+        },
+        {
+          "name": "AskAreIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "are {query}"
+          ]
+        },
+        {
+          "name": "AskWasIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "was {query}"
+          ]
+        },
+        {
+          "name": "AskWereIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "were {query}"
+          ]
+        },
+        {
+          "name": "AskCanIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "can {query}"
+          ]
+        },
+        {
+          "name": "AskCouldIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "could {query}"
+          ]
+        },
+        {
+          "name": "AskDoIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "do {query}"
+          ]
+        },
+        {
+          "name": "AskDoesIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "does {query}"
+          ]
+        },
+        {
+          "name": "AskDidIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "did {query}"
+          ]
+        },
+        {
+          "name": "AskShouldIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "should {query}"
+          ]
+        },
+        {
+          "name": "AskWouldIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "would {query}"
+          ]
+        },
+        {
+          "name": "AskWillIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "will {query}"
+          ]
+        },
+        {
+          "name": "AskTellMeIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "tell me {query}"
+          ]
+        },
+        {
+          "name": "AskExplainIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "explain {query}"
+          ]
+        },
+        {
+          "name": "AskDefineIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "define {query}"
+          ]
+        },
+        {
+          "name": "AskDescribeIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "describe {query}"
+          ]
+        },
+        {
+          "name": "AskGiveMeIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "give me {query}"
+          ]
+        },
+        {
+          "name": "AskCompareIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "compare {query}"
+          ]
+        },
+        {
+          "name": "AskSummariseIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "summarise {query}"
+          ]
+        },
+        {
+          "name": "AskTranslateIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "translate {query}"
+          ]
+        },
+        {
+          "name": "AskCalculateIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "calculate {query}"
+          ]
+        },
+        {
+          "name": "AskConvertIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "convert {query}"
+          ]
+        },
+        {
+          "name": "AskNameIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "name {query}"
+          ]
+        },
+        {
+          "name": "AskListIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "list {query}"
+          ]
+        },
+        {
+          "name": "AskRecommendIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "recommend {query}"
+          ]
+        },
+        {
+          "name": "AskSuggestIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "suggest {query}"
+          ]
+        },
+        {
+          "name": "AskHelpMeIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "help me {query}"
+          ]
+        },
+        {
+          "name": "AskAboutIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "about {query}"
+          ]
+        },
+        {
+          "name": "AskIfIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "if {query}"
+          ]
+        },
+        {
+          "name": "AskWhetherIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "whether {query}"
+          ]
+        },
+        {
+          "name": "AskQuestionIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "question {query}"
+          ]
+        },
+        {
+          "name": "AskIWantToKnowIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "i want to know {query}"
+          ]
+        },
+        {
+          "name": "AskAnswerThisIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "answer this {query}"
+          ]
+        },
+        {
+          "name": "AskUseIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "use {query}"
+          ]
+        },
+        {
+          "name": "AskUsingIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "using {query}"
+          ]
+        },
+        {
+          "name": "AskWithIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "with {query}"
+          ]
+        },
+        {
+          "name": "AskOnIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "on {query}"
+          ]
+        },
+        {
+          "name": "ThinkIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "think about {query}",
+            "think hard about {query}",
+            "think carefully about {query}",
+            "work through {query}"
+          ]
+        },
+        {
+          "name": "DeepIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "deep dive on {query}",
+            "do a deep dive on {query}",
+            "think deeply about {query}",
+            "think very hard about {query}"
+          ]
+        },
+        {
+          "name": "SearchIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "search for {query}",
+            "search the web for {query}",
+            "look up {query}",
+            "find out {query}",
+            "check online for {query}"
+          ]
+        },
+        {
+          "name": "MediaPauseIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "pause playback",
+            "pause the video",
+            "pause the music",
+            "pause playback on the {device}",
+            "pause the video on the {device}",
+            "pause the music on the {device}",
+            "pause playback on my {device}",
+            "pause the video on my {device}",
+            "pause the music on my {device}",
+            "pause the {device}",
+            "pause my {device}",
+            "pause on the {device}",
+            "pause on my {device}"
+          ]
+        },
+        {
+          "name": "MediaPlayIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "play",
+            "unpause",
+            "resume playback",
+            "play the video",
+            "play the music",
+            "play on the {device}",
+            "unpause on the {device}",
+            "resume playback on the {device}",
+            "play the video on the {device}",
+            "play the music on the {device}",
+            "play on my {device}",
+            "unpause on my {device}",
+            "resume playback on my {device}",
+            "play the video on my {device}",
+            "play the music on my {device}",
+            "play the {device}",
+            "resume the {device}",
+            "resume on the {device}",
+            "unpause the {device}"
+          ]
+        },
+        {
+          "name": "MediaToggleIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "play pause",
+            "toggle playback",
+            "play pause on the {device}",
+            "toggle playback on the {device}",
+            "play pause on my {device}",
+            "toggle playback on my {device}"
+          ]
+        },
+        {
+          "name": "MediaNextIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "skip",
+            "skip this",
+            "skip track",
+            "next track",
+            "next song",
+            "skip on the {device}",
+            "skip this on the {device}",
+            "skip track on the {device}",
+            "next track on the {device}",
+            "next song on the {device}",
+            "skip on my {device}",
+            "skip this on my {device}",
+            "skip track on my {device}",
+            "next track on my {device}",
+            "next song on my {device}",
+            "next on the {device}"
+          ]
+        },
+        {
+          "name": "MediaPreviousIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "previous track",
+            "previous song",
+            "last track",
+            "go back a track",
+            "previous track on the {device}",
+            "previous song on the {device}",
+            "last track on the {device}",
+            "go back a track on the {device}",
+            "previous track on my {device}",
+            "previous song on my {device}",
+            "last track on my {device}",
+            "go back a track on my {device}",
+            "previous on the {device}"
+          ]
+        },
+        {
+          "name": "VolumeUpIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "volume up",
+            "louder",
+            "turn it up",
+            "turn up the volume",
+            "turn the volume up",
+            "increase the volume",
+            "volume up on the {device}",
+            "louder on the {device}",
+            "turn it up on the {device}",
+            "turn up the volume on the {device}",
+            "turn the volume up on the {device}",
+            "increase the volume on the {device}",
+            "volume up on my {device}",
+            "louder on my {device}",
+            "turn it up on my {device}",
+            "turn up the volume on my {device}",
+            "turn the volume up on my {device}",
+            "increase the volume on my {device}",
+            "turn up the {device}",
+            "turn the {device} up"
+          ]
+        },
+        {
+          "name": "VolumeDownIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "volume down",
+            "quieter",
+            "turn it down",
+            "turn down the volume",
+            "turn the volume down",
+            "lower the volume",
+            "decrease the volume",
+            "volume down on the {device}",
+            "quieter on the {device}",
+            "turn it down on the {device}",
+            "turn down the volume on the {device}",
+            "turn the volume down on the {device}",
+            "lower the volume on the {device}",
+            "decrease the volume on the {device}",
+            "volume down on my {device}",
+            "quieter on my {device}",
+            "turn it down on my {device}",
+            "turn down the volume on my {device}",
+            "turn the volume down on my {device}",
+            "lower the volume on my {device}",
+            "decrease the volume on my {device}",
+            "turn down the {device}",
+            "turn the {device} down"
+          ]
+        },
+        {
+          "name": "MuteIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "mute",
+            "unmute",
+            "mute the sound",
+            "toggle mute",
+            "silence",
+            "mute on the {device}",
+            "unmute on the {device}",
+            "mute the sound on the {device}",
+            "toggle mute on the {device}",
+            "silence on the {device}",
+            "mute on my {device}",
+            "unmute on my {device}",
+            "mute the sound on my {device}",
+            "toggle mute on my {device}",
+            "silence on my {device}",
+            "mute the {device}",
+            "unmute the {device}",
+            "mute my {device}"
+          ]
+        },
+        {
+          "name": "LockIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "lock the screen",
+            "lock my screen",
+            "lock the screen on the {device}",
+            "lock my screen on the {device}",
+            "lock the screen on my {device}",
+            "lock my screen on my {device}",
+            "lock the {device}",
+            "lock my {device}"
+          ]
+        },
+        {
+          "name": "SleepIntent",
+          "slots": [
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "go to sleep",
+            "sleep mode",
+            "go to sleep on the {device}",
+            "sleep mode on the {device}",
+            "go to sleep on my {device}",
+            "sleep mode on my {device}",
+            "put the {device} to sleep",
+            "put my {device} to sleep",
+            "sleep the {device}",
+            "send the {device} to sleep",
+            "send my {device} to sleep"
+          ]
+        },
+        {
+          "name": "PauseAllIntent",
+          "samples": [
+            "pause everything",
+            "pause all",
+            "stop everything playing",
+            "pause both computers",
+            "pause all computers",
+            "pause all the computers",
+            "pause all my computers"
+          ]
+        },
+        {
+          "name": "LockAllIntent",
+          "samples": [
+            "lock everything",
+            "lock both computers",
+            "lock all computers",
+            "lock all the computers",
+            "lock all my computers"
+          ]
+        },
+        {
+          "name": "VolumeSetIntent",
+          "slots": [
+            {
+              "name": "level",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "device",
+              "type": "DEVICE"
+            }
+          ],
+          "samples": [
+            "set volume to {level}",
+            "set the volume to {level}",
+            "volume {level}",
+            "volume to {level}",
+            "change the volume to {level}",
+            "volume {level} percent",
+            "set volume to {level} percent",
+            "set volume to {level} on the {device}",
+            "set the volume to {level} on the {device}",
+            "volume {level} on the {device}",
+            "volume to {level} on the {device}",
+            "change the volume to {level} on the {device}",
+            "volume {level} percent on the {device}",
+            "set volume to {level} percent on the {device}",
+            "set volume to {level} on my {device}",
+            "set the volume to {level} on my {device}",
+            "volume {level} on my {device}",
+            "volume to {level} on my {device}",
+            "change the volume to {level} on my {device}",
+            "volume {level} percent on my {device}",
+            "set volume to {level} percent on my {device}"
+          ]
+        },
+        {
+          "name": "ContinueIntent",
+          "samples": [
+            "carry on",
+            "go on",
+            "go ahead",
+            "ready",
+            "i'm ready",
+            "are you done",
+            "is it ready",
+            "finished yet"
+          ]
+        },
+        {
+          "name": "ResetIntent",
+          "samples": [
+            "new chat",
+            "start a new chat",
+            "new conversation",
+            "start again",
+            "start over",
+            "start afresh",
+            "forget that",
+            "forget everything",
+            "forget our conversation",
+            "clear your memory"
+          ]
+        },
+        {
+          "name": "SendToPhoneIntent",
+          "samples": [
+            "send that to my phone",
+            "send it to my phone",
+            "send this to my phone",
+            "send the last answer to my phone",
+            "send the answer to my phone",
+            "text that to me",
+            "text it to me",
+            "text me that",
+            "text that to my phone"
+          ]
+        },
+        {
+          "name": "FindPhoneIntent",
+          "samples": [
+            "find my phone",
+            "where's my phone",
+            "where is my phone",
+            "ring my phone",
+            "locate my phone",
+            "help me find my phone",
+            "i can't find my phone",
+            "i've lost my phone"
+          ]
+        },
+        {
+          "name": "BriefingIntent",
+          "samples": [
+            "good morning",
+            "morning briefing",
+            "my morning briefing",
+            "the morning briefing",
+            "give me my briefing",
+            "give me my morning briefing",
+            "give me the morning briefing",
+            "what's my briefing",
+            "daily briefing",
+            "my briefing"
+          ]
+        },
+        {
+          "name": "RecallFactsIntent",
+          "samples": [
+            "what do you remember",
+            "what do you remember about me",
+            "what have you remembered",
+            "what have you remembered about me",
+            "what did i ask you to remember",
+            "what have i asked you to remember",
+            "tell me what you remember",
+            "list what you remember"
+          ]
+        },
+        {
+          "name": "RememberIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "remember {query}",
+            "remember that {query}",
+            "please remember {query}",
+            "please remember that {query}",
+            "can you remember that {query}",
+            "make a note that {query}",
+            "don't forget that {query}"
+          ]
+        },
+        {
+          "name": "ForgetFactIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "forget what i said about {query}",
+            "forget what i told you about {query}",
+            "forget the fact about {query}",
+            "forget the fact that {query}",
+            "forget the note about {query}",
+            "delete the fact about {query}"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "DEVICE",
+          "values": [
+            {
+              "id": "laptop",
+              "name": {
+                "value": "laptop",
+                "synonyms": [
+                  "notebook"
+                ]
+              }
+            },
+            {
+              "id": "pc",
+              "name": {
+                "value": "computer",
+                "synonyms": [
+                  "p. c.",
+                  "desktop",
+                  "main p. c.",
+                  "main computer",
+                  "workstation"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

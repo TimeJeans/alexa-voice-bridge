@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network access of any kind: the browser itself stops this page sending anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Voice Bridge setup</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --ink: #1d2327; --soft: #5b6670; --line: #dcd9d0; --accent: #0b6e69;
+  --accent-ink: #ffffff; --code-bg: #14191d; --code-ink: #e6ebef; --warn-bg: #fff4d6; --warn-ink: #5c4300;
+  --bad: #b3261e; --ok-bg: #e3f2ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101416; --card: #181e22; --ink: #e8ecef; --soft: #9aa7b1; --line: #2c353b; --accent: #4fc3bb;
+    --accent-ink: #06201e; --code-bg: #0a0d0f; --code-ink: #dfe6ea; --warn-bg: #3a2f0d; --warn-ink: #f3dc9a;
+    --bad: #ff8a80; --ok-bg: #12302c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 28px 18px 80px; overflow-wrap: break-word; }
+ol.guide li, .out, .row > div { min-width: 0; }
+h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lede { color: var(--soft); margin: 0 0 8px; max-width: 62ch; }
+.offline { display: inline-block; background: var(--ok-bg); border-radius: 6px; padding: 6px 10px; font-size: 0.9rem; margin: 6px 0 22px; }
+nav { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -18px 22px; padding: 8px 18px; display: flex; gap: 6px; flex-wrap: wrap; }
+nav a { color: var(--soft); text-decoration: none; font-size: 0.85rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+nav a:hover, nav a:focus-visible { color: var(--accent); border-color: var(--accent); }
+section.step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 0 0 18px; scroll-margin-top: 60px; }
+h2 { font-size: 1.2rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+h2 .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.9rem; display: grid; place-items: center; }
+h3 { font-size: 1rem; margin: 22px 0 6px; }
+p { margin: 8px 0; }
+.sub { color: var(--soft); margin: 0 0 12px; }
+label.f { display: block; margin: 12px 0 0; font-weight: 600; font-size: 0.93rem; }
+label.f span.opt { font-weight: 400; color: var(--soft); }
+input[type=text], input[type=password], input[type=number], select {
+  width: 100%; margin-top: 4px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+  color: var(--ink); font: inherit; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 0.92rem; }
+.hint { color: var(--soft); font-size: 0.87rem; margin: 3px 0 0; }
+.err { color: var(--bad); font-size: 0.87rem; margin: 3px 0 0; min-height: 0; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 16px; }
+.switch { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.switch input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.switch b { display: block; }
+.switch small { color: var(--soft); font-size: 0.87rem; }
+.panel { border-left: 3px solid var(--accent); margin: 0 0 0 8px; padding: 2px 0 8px 16px; }
+.radio { display: flex; gap: 9px; align-items: flex-start; margin: 9px 0 0; }
+.radio input { margin-top: 5px; accent-color: var(--accent); }
+.note { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px; margin: 14px 0 0; font-size: 0.93rem; }
+.note > b:first-child { display: block; margin-bottom: 2px; }
+.note ul { margin: 4px 0 0; padding-left: 20px; }
+ol.guide { padding-left: 22px; margin: 10px 0 0; }
+ol.guide li { margin: 0 0 9px; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 0.9em; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.out { border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 0; overflow: hidden; }
+.out > header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.out .where { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); border-radius: 5px; padding: 2px 8px; }
+.out .title { font-weight: 600; flex: 1; min-width: 180px; }
+.out .secret { font-size: 0.76rem; font-weight: 700; color: var(--warn-ink); background: var(--warn-bg); border-radius: 5px; padding: 2px 8px; }
+.out pre { margin: 0; padding: 14px; background: var(--code-bg); color: var(--code-ink); overflow: auto; max-height: 360px; font: 0.85rem/1.5 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; white-space: pre; tab-size: 4; }
+.out .need { margin: 0; padding: 12px 14px; color: var(--soft); }
+.out .expect { margin: 0; padding: 9px 14px; font-size: 0.9rem; color: var(--soft); border-top: 1px solid var(--line); }
+button { font: inherit; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 7px; padding: 5px 12px; font-size: 0.87rem; font-weight: 600; }
+button.plain { background: transparent; color: var(--accent); }
+[hidden] { display: none !important; }
+footer { color: var(--soft); font-size: 0.87rem; margin-top: 26px; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Voice Bridge setup</h1>
+<p class="lede">Fill in the parts that apply to you. Each step builds commands with your details in them, ready to copy and paste on the right machine.</p>
+<p class="offline">Nothing you type is sent anywhere: this page is blocked from using the network, and it also works offline from a downloaded copy.</p>
+
+<nav aria-label="Steps">
+  <a href="#s-server">1 Server</a><a href="#s-alexa">2 Alexa skill</a><a href="#s-key">3 Claude key</a><a href="#s-answers">4 Answers</a>
+  <a href="#s-run">5 Install</a><a href="#s-lock">6 Locks</a><a href="#s-phone">7 Phone at home</a><a href="#s-extras">8 Extras</a>
+</nav>
+
+<form id="form" autocomplete="off" onsubmit="return false">
+
+<!-- ================================================================ 1 -->
+<section class="step" id="s-server">
+<h2><span class="n">1</span>Your server</h2>
+<p class="sub">A Linux machine that is always on, with systemd, git, Python 3 with <code>venv</code>, and Tailscale. Alexa reaches it through Tailscale Funnel, so Funnel must be allowed for your tailnet (it needs MagicDNS and HTTPS certificates switched on in the Tailscale admin console).</p>
+<label class="f" for="host">Server's Tailscale name</label>
+<input type="text" class="mono" id="host" data-save placeholder="myserver.tail1234.ts.net" spellcheck="false">
+<p class="hint">Shown in the Tailscale admin console under Machines, or run <code>tailscale status --json | grep -m1 DNSName</code> on the server.</p>
+<p class="err" id="e-host"></p>
+<label class="f" for="repo">Where to get Voice Bridge</label>
+<input type="text" class="mono" id="repo" data-save value="https://github.com/TimeJeans/alexa-voice-bridge.git" spellcheck="false">
+<p class="hint">The address you would give <code>git clone</code>. Change it if you use your own copy.</p>
+<p class="err" id="e-repo"></p>
+</section>
+
+<!-- ================================================================ 2 -->
+<section class="step" id="s-alexa">
+<h2><span class="n">2</span>Create the Alexa skill</h2>
+<p class="sub">The skill is private to you. It stays in Development and is never published.</p>
+<label class="f" for="invocation">What you will call it <span class="opt">(the invocation name)</span></label>
+<input type="text" id="invocation" data-save value="voice bridge" spellcheck="false">
+<p class="hint">You will say "Alexa, ask <span class="inv">voice bridge</span> what the capital of Peru is". Alexa wants two or more ordinary words in lower case.</p>
+<p class="err" id="e-invocation"></p>
+
+<ol class="guide">
+  <li>Open <b>developer.amazon.com/alexa/console/ask</b> and sign in with the <b>same Amazon account your Alexa device uses</b>.</li>
+  <li>Click <b>Create Skill</b>. Give it any name, choose <b>English (UK)</b> as the primary locale, then <b>Next</b>.</li>
+  <li>Type of experience: <b>Other</b>. Model: <b>Custom</b>. Hosting services: <b>Provision your own</b>. On the template page choose <b>Start from Scratch</b> and finish creating the skill.</li>
+  <li>In the left menu open <b>Interaction Model &gt; JSON Editor</b>. Replace everything in the editor with the model from this button, click <b>Save</b>, then <b>Build skill</b> (older consoles call it Build Model) and wait for it to finish.<br>
+    <button type="button" id="copy-model">Copy the interaction model</button> <span class="hint" id="model-info"></span></li>
+  <li>Open <b>Endpoint</b> in the left menu and choose <b>HTTPS</b>. In <b>Default Region</b> paste this address:
+    <div class="out"><header><span class="where">Alexa console</span><span class="title">Endpoint address</span><button type="button" data-copy="o-endpoint">Copy</button></header>
+    <pre id="o-endpoint"></pre><p class="need" id="n-endpoint"></p></div>
+    For the certificate type choose <b>My development endpoint has a certificate from a trusted certificate authority</b>, then save.</li>
+  <li>Copy <b>Your Skill ID</b> from the Endpoint page (it is also under the skill's name in your skill list) and paste it here.</li>
+</ol>
+<label class="f" for="skill">Skill ID</label>
+<input type="text" class="mono" id="skill" data-save placeholder="amzn1.ask.skill.xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" spellcheck="false">
+<p class="err" id="e-skill"></p>
+<p class="hint">Do not submit the skill for certification. A skill left in Development works on devices signed in to your own Amazon account. The model is for English (UK), and that is the only language it has been tested in.</p>
+</section>
+
+<!-- ================================================================ 3 -->
+<section class="step" id="s-key">
+<h2><span class="n">3</span>Claude API key</h2>
+<p class="sub">Create one at <b>platform.claude.com</b> under <b>Settings &gt; API keys &gt; Create key</b>. Questions are billed to that account. Choose how the server gets the key:</p>
+<label class="radio"><input type="radio" name="keymode" value="ask" checked><span><b>Ask me for it on the server</b> (safest). The command prompts you and shows nothing as you paste.</span></label>
+<label class="radio"><input type="radio" name="keymode" value="shell"><span><b>Copy it from a variable in my shell on the server.</b> For when the key is already exported there.</span></label>
+<div class="panel" data-show="keymode=shell" hidden>
+  <label class="f" for="key-shell">Variable name in your shell</label>
+  <input type="text" class="mono" id="key-shell" data-save value="ANTHROPIC_API_KEY" spellcheck="false"><p class="err" id="e-key-shell"></p>
+</div>
+<label class="radio"><input type="radio" name="keymode" value="service"><span><b>The service is given it in a variable with another name.</b> For setups where a secrets manager or container puts the key in the service's environment.</span></label>
+<div class="panel" data-show="keymode=service" hidden>
+  <label class="f" for="key-service">Variable name the service should read</label>
+  <input type="text" class="mono" id="key-service" data-save placeholder="CLAUDE_API_KEY" spellcheck="false"><p class="err" id="e-key-service"></p>
+  <p class="hint">Voice Bridge reads the key from that variable instead of <code>ANTHROPIC_API_KEY</code>. You have to make sure the service starts with it set, for example with a second <code>EnvironmentFile=</code> line added through <code>sudo systemctl edit voice-bridge</code>.</p>
+</div>
+<label class="radio"><input type="radio" name="keymode" value="typed"><span><b>Type it into this page.</b> It is put into a command below, so treat that command as a secret.</span></label>
+<div class="panel" data-show="keymode=typed" hidden>
+  <label class="f" for="key-typed">API key</label>
+  <input type="password" class="mono" id="key-typed" placeholder="sk-ant-..." spellcheck="false" autocomplete="off"><p class="err" id="e-key-typed"></p>
+  <p class="hint">Never saved by this page. It disappears when you close or reload it.</p>
+</div>
+</section>
+
+<!-- ================================================================ 4 -->
+<section class="step" id="s-answers">
+<h2><span class="n">4</span>How it answers</h2>
+<p class="sub">All optional. Where you are helps with questions like "what's on near me" and with units.</p>
+<div class="row">
+  <div><label class="f" for="city">Town or city <span class="opt">(optional)</span></label><input type="text" id="city" data-save placeholder="Leeds"><p class="err" id="e-city"></p></div>
+  <div><label class="f" for="country">Country code <span class="opt">(two letters)</span></label><input type="text" id="country" data-save placeholder="GB" maxlength="2"><p class="err" id="e-country"></p></div>
+  <div><label class="f" for="tz">Time zone</label><input type="text" class="mono" id="tz" data-save placeholder="Europe/London" spellcheck="false"><p class="err" id="e-tz"></p></div>
+</div>
+<div class="row">
+  <div><label class="f" for="voice">Voice</label>
+    <select id="voice" data-save><option value="">Alexa's own voice</option><option>Amy</option><option>Brian</option><option>Emma</option></select>
+    <p class="hint">Amy, Brian and Emma are British voices.</p></div>
+  <div><label class="f" for="mem-hours">Forget an exchange after (hours)</label><input type="number" id="mem-hours" data-save value="6" min="0" max="720" step="1"><p class="err" id="e-mem-hours"></p></div>
+  <div><label class="f" for="mem-turns">Keep at most (exchanges)</label><input type="number" id="mem-turns" data-save value="100" min="0" max="1000" step="1"><p class="err" id="e-mem-turns"></p></div>
+</div>
+<p class="hint">Memory lets a follow-up question make sense. Set either number to 0 to switch it off.</p>
+</section>
+
+<!-- ================================================================ 5 -->
+<section class="step" id="s-run">
+<h2><span class="n">5</span>Install on the server</h2>
+<p class="sub">Run these on the server, one block at a time, and check each result before the next. If your server asks for a password when you use <code>sudo</code>, run <code>sudo -v</code> on its own first, so a password prompt cannot swallow part of a pasted block.</p>
+
+<div class="out"><header><span class="where">Server, bash</span><span class="title">A. Get the code and prepare</span><button type="button" data-copy="o-prepare">Copy</button></header>
+<pre id="o-prepare"></pre><p class="need" id="n-prepare"></p>
+<p class="expect">Expect: <code>created system user voicebridge</code> and <code>created /etc/voice-bridge.env with a fresh AGENT_TOKEN</code>. It installs nothing with apt. If <code>python3-venv</code> is missing it says so and stops.</p></div>
+
+<div class="out"><header><span class="where">Server, bash</span><span class="title">B. Save your settings</span><button type="button" data-copy="o-settings">Copy</button></header>
+<pre id="o-settings"></pre><p class="need" id="n-settings"></p>
+<p class="expect">Expect: <code>saved: ALEXA_SKILL_ID, ...</code>. Change anything on this page later and run the new block again: it only touches the settings it lists.</p></div>
+
+<div class="out"><header><span class="where">Server, bash</span><span class="title">C. Give it the Claude API key</span><span class="secret" id="sec-key" hidden>contains a secret</span><button type="button" data-copy="o-key">Copy</button></header>
+<pre id="o-key"></pre><p class="need" id="n-key"></p>
+<p class="expect" id="x-key"></p></div>
+
+<div class="out"><header><span class="where">Server, bash</span><span class="title">D. Start it and publish it</span><button type="button" data-copy="o-start">Copy</button></header>
+<pre id="o-start"></pre><p class="need" id="n-start"></p>
+<p class="expect">Expect: <code>active (running)</code>, then <code>healthz: {"status":"ok",...}</code>, then <code>Alexa endpoint URL:</code> followed by the same address you gave Amazon in step 2. The <code>agent</code> line is private to your tailnet. The <code>alexa</code> line is the only public one, and it refuses to change anything already published on port 443.</p></div>
+
+<h3>Try it</h3>
+<ol class="guide">
+  <li>In the Alexa console open the <b>Test</b> tab, set testing to <b>Development</b>, and type <code>ask <span class="inv">voice bridge</span> what is the capital of France</code>.</li>
+  <li>Then on your device: "Alexa, ask <span class="inv">voice bridge</span> what the capital of Peru is", or "Alexa, open <span class="inv">voice bridge</span>" for a conversation.</li>
+</ol>
+<div class="out"><header><span class="where">Server, bash</span><span class="title">Watch requests arrive</span><button type="button" data-copy="o-watch">Copy</button></header>
+<pre id="o-watch">sudo journalctl -u voice-bridge -f</pre>
+<p class="expect">A good answer logs <code>model=... effort=medium total_ms=...</code>. Nothing in the log means Alexa never reached the server: check the endpoint address and block D.</p></div>
+</section>
+
+<!-- ================================================================ 6 -->
+<section class="step" id="s-lock">
+<h2><span class="n">6</span>Lock it to you</h2>
+<p class="sub">Requests for any other skill are already refused. These two locks limit it to your Amazon account and to chosen devices. Do this after your first successful question.</p>
+<div class="out"><header><span class="where">Server, bash</span><span class="title">Find your IDs</span><button type="button" data-copy="o-ids">Copy</button></header>
+<pre id="o-ids">sudo journalctl -u voice-bridge --no-pager | grep -E "request from Alexa (userId|deviceId)" | tail -n 6</pre>
+<p class="expect">Ask one question from each device you want to allow first. Each shows a <code>userId</code> and a <code>deviceId</code> line.</p></div>
+<label class="f" for="users">Alexa userId <span class="opt">(comma separated if more than one)</span></label>
+<input type="text" class="mono" id="users" data-save placeholder="amzn1.ask.account.XXXX" spellcheck="false"><p class="err" id="e-users"></p>
+<label class="f" for="devices">Alexa deviceId <span class="opt">(optional, comma separated)</span></label>
+<input type="text" class="mono" id="devices" data-save placeholder="amzn1.ask.device.XXXX" spellcheck="false"><p class="err" id="e-devices"></p>
+<div class="out"><header><span class="where">Server, bash</span><span class="title">Switch the locks on</span><button type="button" data-copy="o-lock">Copy</button></header>
+<pre id="o-lock"></pre><p class="need" id="n-lock"></p>
+<p class="expect">Both IDs change if the skill is disabled and enabled again. With a device lock on, the test page in the Alexa console is refused too, because it counts as a different device.</p></div>
+</section>
+
+<!-- ================================================================ 7 -->
+<section class="step" id="s-phone">
+<h2><span class="n">7</span>Only answer while your phone is at home</h2>
+<p class="sub">An extra lock for when someone else could reach the device while you are out. An always-on machine at home looks for your phone on the Wi-Fi every minute and tells the server. When the phone has not been seen, the skill says "Sorry, I'm not available right now" and never says why.</p>
+<label class="switch"><input type="checkbox" id="presence" data-save><span><b>Use the phone-at-home lock</b><small>Off: the skill answers whether or not you are in. Block B then keeps this lock switched off.</small></span></label>
+
+<div class="panel" data-show="presence" hidden>
+  <div class="note"><b>Before you start</b>
+    <ul>
+      <li><b>Reserve the phone's address in your router.</b> Routers call this a DHCP reservation, static lease or address reservation. Without it the router can give the phone a different address, and the check stops seeing it.</li>
+      <li><b>Use the Wi-Fi (MAC) address the phone shows for your home network.</b> Phones use a different private address on each network. On an iPhone it is under Settings &gt; Wi-Fi &gt; the (i) beside your network, where Private Wi-Fi Address must be Fixed or Off, not Rotating. On Android it is in the details of the Wi-Fi network, and the wording varies by make.</li>
+      <li>If the phone ever forgets the network and joins again, it may pick a new address. Update the reservation, then run the blocks below again.</li>
+      <li>The home machine must be on the same network as the phone and signed in to the same Tailscale network as the server.</li>
+    </ul>
+  </div>
+  <div class="row">
+    <div><label class="f" for="phone-ip">Phone's reserved IP address</label><input type="text" class="mono" id="phone-ip" data-save placeholder="192.168.1.50" spellcheck="false"><p class="err" id="e-phone-ip"></p></div>
+    <div><label class="f" for="phone-mac">Phone's Wi-Fi (MAC) address</label><input type="text" class="mono" id="phone-mac" data-save placeholder="aa:bb:cc:dd:ee:ff" spellcheck="false"><p class="err" id="e-phone-mac"></p></div>
+    <div><label class="f" for="minutes">Still "home" for (minutes)</label><input type="number" id="minutes" data-save value="10" min="2" max="240" step="1"><p class="err" id="e-minutes"></p></div>
+  </div>
+  <p class="hint">The minutes cover a sleeping phone that goes quiet for a while. Raise it if you are refused while at home.</p>
+  <div class="row">
+    <div><label class="f" for="home-kind">Machine at home that runs the check</label>
+      <select id="home-kind" data-save><option value="linux">Raspberry Pi or other Linux machine</option><option value="synology">Synology NAS</option></select></div>
+    <div><label class="f" for="home-dir">Folder for the check on that machine</label><input type="text" class="mono" id="home-dir" data-save spellcheck="false"><p class="err" id="e-home-dir"></p></div>
+    <div><label class="f" for="server-ip">Server's Tailscale IP <span class="opt" id="server-ip-opt">(optional)</span></label><input type="text" class="mono" id="server-ip" data-save placeholder="100.x.y.z" spellcheck="false"><p class="err" id="e-server-ip"></p></div>
+  </div>
+  <p class="hint">The Tailscale IP is from <code>tailscale ip -4</code> on the server. It is only needed where the server's Tailscale name does not resolve, which is common on a NAS.</p>
+  <p class="hint" data-show="home-kind=synology" hidden>On DSM 7, Tailscale cannot make outgoing connections until you enable them. See "Enable outbound connections" in Tailscale's Synology guide at <b>tailscale.com/docs/integrations/synology</b>. SSH must also be on to paste the block: Control Panel &gt; Terminal &amp; SNMP.</p>
+
+  <div class="out"><header><span class="where">Server, bash</span><span class="title">1. Give the server the check's token</span><span class="secret">contains a secret</span><button type="button" data-copy="o-p1">Copy</button></header>
+  <pre id="o-p1"></pre><p class="need" id="n-p1"></p>
+  <p class="expect">Expect: <code>saved: PRESENCE_TOKEN, PRESENCE_MINUTES</code>. The lock is still off at this point. <button type="button" class="plain" id="new-token">Make a new token</button></p></div>
+
+  <div class="out"><header><span class="where" id="w-p2">Home machine, sh as root</span><span class="title">2. Install the check at home</span><span class="secret">contains a secret</span><button type="button" data-copy="o-p2">Copy</button></header>
+  <pre id="o-p2"></pre><p class="need" id="n-p2"></p>
+  <p class="expect">Run <code>sudo -i</code> first, then paste. With the phone on Wi-Fi the last line should be <code>phone home, reported</code>. <code>phone not seen</code> means the IP or MAC address is wrong. A 401 error means block 1 has not been run with this same token. "Could not resolve host" means the Tailscale IP above is needed.</p></div>
+  <div class="note" data-show="home-kind=synology" hidden><b>Schedule it on the NAS</b>
+    In DSM go to Control Panel &gt; Task Scheduler &gt; Create &gt; Scheduled Task &gt; User-defined script. Set the user to <b>root</b>, schedule it to run every day and repeat every minute, and under Task Settings enter this command: <code id="syno-cmd"></code></div>
+  <p class="hint" data-show="home-kind=linux" hidden>The block adds a line to root's crontab so the check runs every minute. It needs <code>cron</code>, <code>curl</code>, <code>ping</code> and <code>ip</code> on that machine.</p>
+
+  <div class="out"><header><span class="where">Server, bash</span><span class="title">3. Check it, then switch the lock on</span><button type="button" data-copy="o-p3">Copy</button></header>
+  <pre id="o-p3"></pre><p class="need" id="n-p3"></p>
+  <p class="expect">The first line must show <code>"phone_home":true</code> before you go on. If it shows <code>false</code>, stop there and fix block 2, or you will lock yourself out. After the restart the skill refuses for up to a minute, until the next report arrives. To switch the lock off again, untick it above and run block B.</p></div>
+  <p class="hint">Blocks 1 and 2 carry the same new token, and this page makes a fresh one each time it is loaded. Run both from the same visit.</p>
+</div>
+</section>
+
+<!-- ================================================================ 8 -->
+<section class="step" id="s-extras">
+<h2><span class="n">8</span>Extras</h2>
+<p class="sub">Everything here is off until you switch it on. Block B in step 5 picks up what you set here, so run it again after changing anything.</p>
+
+<label class="switch"><input type="checkbox" id="x-pc" data-save><span><b>Control media on Windows PCs</b><small>"pause the computer", "next on the laptop", "set volume to thirty", "lock the computer". A small agent on each PC connects out to the server over Tailscale. It knows a fixed list of actions and cannot run commands.</small></span></label>
+<div class="panel" data-show="x-pc" hidden>
+  <label class="radio"><input type="checkbox" id="pc-pc" data-save checked><span>A desktop, called "the computer" or "the PC"</span></label>
+  <label class="radio"><input type="checkbox" id="pc-laptop" data-save><span>A laptop, called "the laptop"</span></label>
+  <div class="row">
+    <div><label class="f" for="pc-default">When no PC is named and both are on</label>
+      <select id="pc-default" data-save><option value="">Ask which one</option><option value="pc">Use the desktop</option><option value="laptop">Use the laptop</option></select></div>
+    <div><label class="f" for="pc-ssh">SSH login for the server <span class="opt">(optional)</span></label><input type="text" class="mono" id="pc-ssh" data-save placeholder="ubuntu@myserver" spellcheck="false"><p class="err" id="e-pc-ssh"></p></div>
+  </div>
+  <p class="hint">With an SSH login the installer fetches the agent token itself. Without one it asks you to paste it. Show the token on the server with <code>sudo sed -n 's/^AGENT_TOKEN=//p' /etc/voice-bridge.env</code>.</p>
+  <div id="pc-blocks"></div>
+  <p class="hint">Each PC needs Tailscale and git. No admin rights are needed. The agent starts at sign-in. Remove it with the same installer and <code>-Uninstall</code>.</p>
+</div>
+
+<label class="switch"><input type="checkbox" id="x-ntfy" data-save><span><b>Messages to your phone</b><small>"send that to my phone", "find my phone". Needs your own ntfy server running on the same machine as Voice Bridge, with access control switched on.</small></span></label>
+<div class="panel" data-show="x-ntfy" hidden>
+  <div class="row">
+    <div><label class="f" for="ntfy-url">ntfy address on the server</label><input type="text" class="mono" id="ntfy-url" data-save value="http://127.0.0.1:2586" spellcheck="false"><p class="err" id="e-ntfy-url"></p></div>
+    <div><label class="f" for="ntfy-topic">Topic for messages to you</label><input type="text" class="mono" id="ntfy-topic" data-save value="voice-bridge" spellcheck="false"><p class="err" id="e-ntfy-topic"></p></div>
+    <div><label class="f" for="ntfy-alerts">Topic your own alerts go to <span class="opt">(optional)</span></label><input type="text" class="mono" id="ntfy-alerts" data-save placeholder="server-alerts" spellcheck="false"><p class="err" id="e-ntfy-alerts"></p></div>
+  </div>
+  <p class="hint">If you give an alerts topic, "good morning" reads out what arrived on it overnight.</p>
+  <div class="out"><header><span class="where">Server, bash</span><span class="title">Create the ntfy login (after block B)</span><button type="button" data-copy="o-ntfy">Copy</button></header>
+  <pre id="o-ntfy">sudo bash /opt/voice-bridge/deploy/setup-ntfy.sh &amp;&amp;
+sudo systemctl restart voice-bridge</pre>
+  <p class="expect">It creates an ntfy user that can only write to your topic (and read the alerts topic), and saves its token without showing it. Then subscribe to the topic in the ntfy app on your phone. For "find my phone" to ring a silenced Android phone, open the subscription's settings in the app and turn on <b>Keep alerting for highest priority</b>.</p></div>
+</div>
+
+</section>
+</form>
+
+<footer>
+  <p><button type="button" class="plain" id="clear">Clear what this page remembers</button> The page keeps your answers in this browser so a reload does not lose them. It never keeps the API key or the phone check's token.</p>
+  <p>Not sure what a setting does? Every one is described in <code>deploy/voice-bridge.env.example</code>, and the README covers updating and troubleshooting.</p>
+</footer>
+</main>
+
+<script type="application/json" id="skill-model">
+{"interactionModel":{"languageModel":{"invocationName":"voice bridge","intents":[{"name":"AMAZON.CancelIntent","samples":[]},{"name":"AMAZON.HelpIntent","samples":[]},{"name":"AMAZON.StopIntent","samples":[]},{"name":"AMAZON.NavigateHomeIntent","samples":[]},{"name":"AMAZON.FallbackIntent","samples":[]},{"name":"AMAZON.PauseIntent","samples":[]},{"name":"AMAZON.ResumeIntent","samples":[]},{"name":"AMAZON.NextIntent","samples":[]},{"name":"AMAZON.PreviousIntent","samples":[]},{"name":"AMAZON.YesIntent","samples":[]},{"name":"AMAZON.NoIntent","samples":[]},{"name":"AskWhatIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["what {query}"]},{"name":"AskWhatsIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["what's {query}"]},{"name":"AskWhoIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["who {query}"]},{"name":"AskWhosIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["who's {query}"]},{"name":"AskWhereIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["where {query}"]},{"name":"AskWheresIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["where's {query}"]},{"name":"AskWhenIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["when {query}"]},{"name":"AskWhensIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["when's {query}"]},{"name":"AskWhyIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["why {query}"]},{"name":"AskHowIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["how {query}"]},{"name":"AskHowsIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["how's {query}"]},{"name":"AskWhichIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["which {query}"]},{"name":"AskIsIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["is {query}"]},{"name":"AskAreIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["are {query}"]},{"name":"AskWasIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["was {query}"]},{"name":"AskWereIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["were {query}"]},{"name":"AskCanIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["can {query}"]},{"name":"AskCouldIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["could {query}"]},{"name":"AskDoIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["do {query}"]},{"name":"AskDoesIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["does {query}"]},{"name":"AskDidIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["did {query}"]},{"name":"AskShouldIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["should {query}"]},{"name":"AskWouldIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["would {query}"]},{"name":"AskWillIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["will {query}"]},{"name":"AskTellMeIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["tell me {query}"]},{"name":"AskExplainIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["explain {query}"]},{"name":"AskDefineIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["define {query}"]},{"name":"AskDescribeIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["describe {query}"]},{"name":"AskGiveMeIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["give me {query}"]},{"name":"AskCompareIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["compare {query}"]},{"name":"AskSummariseIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["summarise {query}"]},{"name":"AskTranslateIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["translate {query}"]},{"name":"AskCalculateIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["calculate {query}"]},{"name":"AskConvertIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["convert {query}"]},{"name":"AskNameIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["name {query}"]},{"name":"AskListIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["list {query}"]},{"name":"AskRecommendIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["recommend {query}"]},{"name":"AskSuggestIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["suggest {query}"]},{"name":"AskHelpMeIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["help me {query}"]},{"name":"AskAboutIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["about {query}"]},{"name":"AskIfIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["if {query}"]},{"name":"AskWhetherIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["whether {query}"]},{"name":"AskQuestionIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["question {query}"]},{"name":"AskIWantToKnowIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["i want to know {query}"]},{"name":"AskAnswerThisIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["answer this {query}"]},{"name":"AskUseIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["use {query}"]},{"name":"AskUsingIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["using {query}"]},{"name":"AskWithIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["with {query}"]},{"name":"AskOnIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["on {query}"]},{"name":"ThinkIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["think about {query}","think hard about {query}","think carefully about {query}","work through {query}"]},{"name":"DeepIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["deep dive on {query}","do a deep dive on {query}","think deeply about {query}","think very hard about {query}"]},{"name":"SearchIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["search for {query}","search the web for {query}","look up {query}","find out {query}","check online for {query}"]},{"name":"MediaPauseIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["pause playback","pause the video","pause the music","pause playback on the {device}","pause the video on the {device}","pause the music on the {device}","pause playback on my {device}","pause the video on my {device}","pause the music on my {device}","pause the {device}","pause my {device}","pause on the {device}","pause on my {device}"]},{"name":"MediaPlayIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["play","unpause","resume playback","play the video","play the music","play on the {device}","unpause on the {device}","resume playback on the {device}","play the video on the {device}","play the music on the {device}","play on my {device}","unpause on my {device}","resume playback on my {device}","play the video on my {device}","play the music on my {device}","play the {device}","resume the {device}","resume on the {device}","unpause the {device}"]},{"name":"MediaToggleIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["play pause","toggle playback","play pause on the {device}","toggle playback on the {device}","play pause on my {device}","toggle playback on my {device}"]},{"name":"MediaNextIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["skip","skip this","skip track","next track","next song","skip on the {device}","skip this on the {device}","skip track on the {device}","next track on the {device}","next song on the {device}","skip on my {device}","skip this on my {device}","skip track on my {device}","next track on my {device}","next song on my {device}","next on the {device}"]},{"name":"MediaPreviousIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["previous track","previous song","last track","go back a track","previous track on the {device}","previous song on the {device}","last track on the {device}","go back a track on the {device}","previous track on my {device}","previous song on my {device}","last track on my {device}","go back a track on my {device}","previous on the {device}"]},{"name":"VolumeUpIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["volume up","louder","turn it up","turn up the volume","turn the volume up","increase the volume","volume up on the {device}","louder on the {device}","turn it up on the {device}","turn up the volume on the {device}","turn the volume up on the {device}","increase the volume on the {device}","volume up on my {device}","louder on my {device}","turn it up on my {device}","turn up the volume on my {device}","turn the volume up on my {device}","increase the volume on my {device}","turn up the {device}","turn the {device} up"]},{"name":"VolumeDownIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["volume down","quieter","turn it down","turn down the volume","turn the volume down","lower the volume","decrease the volume","volume down on the {device}","quieter on the {device}","turn it down on the {device}","turn down the volume on the {device}","turn the volume down on the {device}","lower the volume on the {device}","decrease the volume on the {device}","volume down on my {device}","quieter on my {device}","turn it down on my {device}","turn down the volume on my {device}","turn the volume down on my {device}","lower the volume on my {device}","decrease the volume on my {device}","turn down the {device}","turn the {device} down"]},{"name":"MuteIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["mute","unmute","mute the sound","toggle mute","silence","mute on the {device}","unmute on the {device}","mute the sound on the {device}","toggle mute on the {device}","silence on the {device}","mute on my {device}","unmute on my {device}","mute the sound on my {device}","toggle mute on my {device}","silence on my {device}","mute the {device}","unmute the {device}","mute my {device}"]},{"name":"LockIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["lock the screen","lock my screen","lock the screen on the {device}","lock my screen on the {device}","lock the screen on my {device}","lock my screen on my {device}","lock the {device}","lock my {device}"]},{"name":"SleepIntent","slots":[{"name":"device","type":"DEVICE"}],"samples":["go to sleep","sleep mode","go to sleep on the {device}","sleep mode on the {device}","go to sleep on my {device}","sleep mode on my {device}","put the {device} to sleep","put my {device} to sleep","sleep the {device}","send the {device} to sleep","send my {device} to sleep"]},{"name":"PauseAllIntent","samples":["pause everything","pause all","stop everything playing","pause both computers","pause all computers","pause all the computers","pause all my computers"]},{"name":"LockAllIntent","samples":["lock everything","lock both computers","lock all computers","lock all the computers","lock all my computers"]},{"name":"VolumeSetIntent","slots":[{"name":"level","type":"AMAZON.NUMBER"},{"name":"device","type":"DEVICE"}],"samples":["set volume to {level}","set the volume to {level}","volume {level}","volume to {level}","change the volume to {level}","volume {level} percent","set volume to {level} percent","set volume to {level} on the {device}","set the volume to {level} on the {device}","volume {level} on the {device}","volume to {level} on the {device}","change the volume to {level} on the {device}","volume {level} percent on the {device}","set volume to {level} percent on the {device}","set volume to {level} on my {device}","set the volume to {level} on my {device}","volume {level} on my {device}","volume to {level} on my {device}","change the volume to {level} on my {device}","volume {level} percent on my {device}","set volume to {level} percent on my {device}"]},{"name":"ContinueIntent","samples":["carry on","go on","go ahead","ready","i'm ready","are you done","is it ready","finished yet"]},{"name":"ResetIntent","samples":["new chat","start a new chat","new conversation","start again","start over","start afresh","forget that","forget everything","forget our conversation","clear your memory"]},{"name":"SendToPhoneIntent","samples":["send that to my phone","send it to my phone","send this to my phone","send the last answer to my phone","send the answer to my phone","text that to me","text it to me","text me that","text that to my phone"]},{"name":"FindPhoneIntent","samples":["find my phone","where's my phone","where is my phone","ring my phone","locate my phone","help me find my phone","i can't find my phone","i've lost my phone"]},{"name":"BriefingIntent","samples":["good morning","morning briefing","my morning briefing","the morning briefing","give me my briefing","give me my morning briefing","give me the morning briefing","what's my briefing","daily briefing","my briefing"]},{"name":"RecallFactsIntent","samples":["what do you remember","what do you remember about me","what have you remembered","what have you remembered about me","what did i ask you to remember","what have i asked you to remember","tell me what you remember","list what you remember"]},{"name":"RememberIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["remember {query}","remember that {query}","please remember {query}","please remember that {query}","can you remember that {query}","make a note that {query}","don't forget that {query}"]},{"name":"ForgetFactIntent","slots":[{"name":"query","type":"AMAZON.SearchQuery"}],"samples":["forget what i said about {query}","forget what i told you about {query}","forget the fact about {query}","forget the fact that {query}","forget the note about {query}","delete the fact about {query}"]}],"types":[{"name":"DEVICE","values":[{"id":"laptop","name":{"value":"laptop","synonyms":["notebook"]}},{"id":"pc","name":{"value":"computer","synonyms":["p. c.","desktop","main p. c.","main computer","workstation"]}}]}]}}}</script>
+<script type="text/plain" id="phone-home">
+#!/bin/sh
+# Runs every minute on an always-on machine at home (a NAS, a Raspberry Pi, any Linux box on the same
+# network as the phone): if the phone is on the home Wi-Fi, tell Voice Bridge. Says nothing otherwise.
+# Needs ping, ip and curl, and Tailscale on this machine. setup/index.html builds the install commands.
+# Settings come from phone-home.conf beside this script (root only, chmod 600):
+#   PHONE_IP=192.168.1.50            reserved for the phone in the router
+#   PHONE_MAC=aa:bb:cc:dd:ee:ff      the address the phone uses on this Wi-Fi network
+#   URL_HOST=myserver.example.ts.net the server's Tailscale name
+#   URL_PORT=8449
+#   SERVER_IP=100.x.y.z              optional: the server's Tailscale address, if the name does not resolve here
+#   PRESENCE_TOKEN=...
+set -u
+DIR=$(cd "$(dirname "$0")" && pwd)
+. "$DIR/phone-home.conf"
+
+answered=no
+ping -c 3 -W 2 "$PHONE_IP" >/dev/null 2>&1 && answered=yes
+neigh=$(ip neigh show "$PHONE_IP" | tr 'A-Z' 'a-z')
+mac=$(printf '%s' "$PHONE_MAC" | tr 'A-Z' 'a-z')
+
+# The address must belong to the phone itself, not to something else that was given its IP
+case "$neigh" in *"$mac"*) ;; *) echo "phone not seen"; exit 0 ;; esac
+# A sleeping phone may ignore ping but still answer the network's "who has this address"
+case "$neigh" in *reachable*) answered=yes ;; esac
+[ "$answered" = yes ] || { echo "phone not seen"; exit 0; }
+
+set --
+[ -n "${SERVER_IP:-}" ] && set -- --resolve "$URL_HOST:$URL_PORT:$SERVER_IP"
+# The token goes in on stdin so it never shows in the process list
+printf 'header = "Authorization: Bearer %s"\n' "$PRESENCE_TOKEN" |
+    curl -fsS -m 10 -K - -X POST "$@" "https://$URL_HOST:$URL_PORT/presence" &&
+    echo "phone home, reported"
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const APP = "/opt/voice-bridge";
+const CONFIGURE = "sudo bash " + APP + "/deploy/configure.sh";
+const KEY = "voice-bridge-setup";
+
+// ---- what counts as a valid answer -------------------------------------------------------------
+const NAME = "[a-z0-9]([a-z0-9-]*[a-z0-9])?";
+const RULES = {
+  host: [new RegExp("^(?=.{4,253}$)" + NAME + "(\\." + NAME + ")+$", "i"), "That does not look like a machine name, such as myserver.tail1234.ts.net. Leave out https:// and any path."],
+  repo: [/^(https:\/\/|ssh:\/\/|git@)[A-Za-z0-9._~:\/@-]+$/, "Give the address you would use with git clone, starting https:// or git@."],
+  skill: [/^amzn1\.ask\.skill\.[0-9a-fA-F-]{8,}$/, "A Skill ID starts amzn1.ask.skill. followed by letters, digits and dashes."],
+  variable: [/^[A-Za-z_][A-Za-z0-9_]*$/, "A variable name uses letters, digits and underscores, and does not start with a digit."],
+  apikey: [/^[A-Za-z0-9_-]{20,}$/, "That does not look like an API key. Check for spaces or missing characters."],
+  city: [/^[^"\\\u0000-\u001f]{1,60}$/, "Leave out quotes and backslashes."],
+  country: [/^[A-Za-z]{2}$/, "Two letters, such as GB, US or DE."],
+  tz: [/^[A-Za-z_+-]+(\/[A-Za-z0-9_+-]+){0,2}$/, "A time zone name looks like Europe/London or America/New_York."],
+  ids: [/^[A-Za-z0-9._-]+(\s*,\s*[A-Za-z0-9._-]+)*$/, "IDs are letters, digits, dots and dashes, separated by commas."],
+  ip: [/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/, "An address looks like 192.168.1.50."],
+  mac: [/^[0-9a-fA-F]{2}([:-][0-9a-fA-F]{2}){5}$/, "A MAC address looks like aa:bb:cc:dd:ee:ff."],
+  dir: [/^\/[A-Za-z0-9._\/-]*[A-Za-z0-9._-]$/, "A full path starting with /, without spaces."],
+  ssh: [/^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+$/, "An SSH login looks like user@server."],
+  url: [/^https?:\/\/[A-Za-z0-9.-]+(:\d{1,5})?(\/[A-Za-z0-9._~\/-]*)?$/, "An address looks like http://127.0.0.1:2586."],
+  topic: [/^[A-Za-z0-9_-]{1,64}$/, "A topic is letters, digits, dashes and underscores."],
+};
+
+/** The trimmed value if it is valid, "" if empty, null if wrong. Shows the reason under the field. */
+function read(id, rule, fix) {
+  let value = $(id).value.trim();
+  if (fix) value = fix(value);
+  const bad = value !== "" && !RULES[rule][0].test(value);
+  const slot = $("e-" + id);
+  if (slot) slot.textContent = bad ? RULES[rule][1] : "";
+  return bad ? null : value;
+}
+function number(id, low, high) {
+  const raw = $(id).value.trim(), value = Number(raw);
+  const bad = raw === "" || !Number.isInteger(value) || value < low || value > high;
+  $("e-" + id).textContent = bad ? "A whole number from " + low + " to " + high + "." : "";
+  return bad ? null : value;
+}
+const radio = name => document.querySelector('input[name="' + name + '"]:checked').value;
+const on = id => $(id).checked;
+
+/** Fill a command block, or say what is still needed. */
+function put(id, lines, need) {
+  const pre = $("o-" + id), note = $("n-" + id);
+  const missing = (need || []).filter(Boolean);
+  pre.hidden = missing.length > 0;
+  pre.textContent = missing.length ? "" : lines.join("\n");
+  if (note) {
+    note.hidden = missing.length === 0;
+    note.textContent = missing.length ? "Still needed: " + missing.join(", ") + "." : "";
+  }
+  const button = document.querySelector('[data-copy="o-' + id + '"]');
+  if (button) button.hidden = missing.length > 0;
+}
+const want = (value, label) => (value === "" ? label : value === null ? label + " (check the entry)" : null);
+const heredoc = (tag, rows) => [CONFIGURE + " <<'" + tag + "'", ...rows, tag];
+// bash keeps pasted commands in its history file; these two lines keep a secret out of it
+const hush = rows => [" set +o history", ...rows, "set -o history"];
+
+// ---- the phone check's token: made here, never stored ------------------------------------------
+let token = "";
+function newToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  token = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// ---- build everything from the form ------------------------------------------------------------
+function render() {
+  document.querySelectorAll("[data-show]").forEach(el => {
+    const [id, value] = el.dataset.show.split("=");
+    el.hidden = value === undefined ? !on(id) : (id === "keymode" ? radio(id) : $(id).value) !== value;
+  });
+
+  const host = read("host", "host", v => v.replace(/^https?:\/\//i, "").replace(/[\/.]+$/, "").toLowerCase());
+  const repo = read("repo", "repo");
+  const skill = read("skill", "skill");
+
+  // 2. Alexa
+  const invocation = $("invocation").value.toLowerCase().replace(/\s+/g, " ").trim();
+  const problems = [];
+  if (invocation.split(" ").length < 2) problems.push("use two or more words");
+  if (/[^a-z' .]/.test(invocation)) problems.push("use only letters, spaces, apostrophes and full stops");
+  if (/\b(alexa|amazon|echo|computer|skill|app)\b/.test(invocation)) problems.push('leave out "alexa", "amazon", "echo", "computer", "skill" and "app"');
+  if (/^(ask|tell|open|start|launch|use|run|play)\b/.test(invocation)) problems.push("do not start with a word Alexa uses to open skills, such as ask or open");
+  $("e-invocation").textContent = problems.length ? "Alexa may refuse this name: " + problems.join("; ") + "." : "";
+  document.querySelectorAll(".inv").forEach(el => { el.textContent = invocation || "voice bridge"; });
+  put("endpoint", ["https://" + host + "/voice-bridge"], [want(host, "the server's Tailscale name (step 1)")]);
+
+  // 3. key
+  const mode = radio("keymode");
+  const shellVar = read("key-shell", "variable"), serviceVar = read("key-service", "variable"), typed = read("key-typed", "apikey");
+  $("sec-key").hidden = mode !== "typed";
+  if (mode === "ask") {
+    put("key", [CONFIGURE + " --ask ANTHROPIC_API_KEY"]);
+    $("x-key").textContent = "It asks for the key and shows nothing while you paste. Expect: saved: ANTHROPIC_API_KEY.";
+  } else if (mode === "shell") {
+    put("key", ['if [ -n "${' + shellVar + ':-}" ]; then',
+                "    printf 'ANTHROPIC_API_KEY=%s\\n' \"$" + shellVar + '" | ' + CONFIGURE,
+                'else echo "' + shellVar + ' is empty in this shell; nothing saved"; fi'], [want(shellVar, "the variable name (step 3)")]);
+    $("x-key").textContent = "The key goes straight from your shell into the settings file and is never shown. Expect: saved: ANTHROPIC_API_KEY.";
+  } else if (mode === "service") {
+    put("key", ["# Nothing to run here: block B tells the service to read " + serviceVar + "."], [want(serviceVar, "the variable name (step 3)")]);
+    $("x-key").textContent = "The service will not start unless that variable is set when it starts. If it is missing, the log names it.";
+  } else {
+    put("key", hush(heredoc("VB_KEY", ["ANTHROPIC_API_KEY=" + typed])), [want(typed, "the API key (step 3)")]);
+    $("x-key").textContent = "Expect: saved: ANTHROPIC_API_KEY. The first and last lines keep the key out of your shell history.";
+  }
+
+  // 4. answers and 8. extras feed block B
+  const city = read("city", "city"), country = read("country", "country", v => v.toUpperCase()), tz = read("tz", "tz");
+  const hours = number("mem-hours", 0, 720), turns = number("mem-turns", 0, 1000);
+  const rows = ["ALEXA_SKILL_ID=" + skill, "VOICE_TZ=" + (tz || "UTC"), "HOME_CITY=" + city, "HOME_COUNTRY=" + country,
+                "VOICE=" + $("voice").value, "MEMORY_HOURS=" + hours, "MEMORY_TURNS=" + turns,
+                "ANTHROPIC_API_KEY_ENV=" + (mode === "service" ? serviceVar : "")];
+  const need = [want(skill, "the Skill ID (step 2)"), city === null && "the town or city (check the entry)",
+                country === null && "the country code (check the entry)", tz === null && "the time zone (check the entry)",
+                hours === null && "the memory hours", turns === null && "the memory exchanges",
+                mode === "service" && want(serviceVar, "the variable name (step 3)")];
+  if (!on("presence")) rows.push("REQUIRE_PRESENCE=0");
+
+  const pcs = on("x-pc") ? ["pc", "laptop"].filter(name => on("pc-" + name)) : [];
+  rows.push("DEFAULT_DEVICE=" + (pcs.length === 2 ? $("pc-default").value : ""));
+
+  const ntfyUrl = read("ntfy-url", "url"), topic = read("ntfy-topic", "topic"), alerts = read("ntfy-alerts", "topic");
+  if (on("x-ntfy")) {
+    rows.push("NTFY_URL=" + ntfyUrl, "NTFY_TOPIC=" + topic, "NTFY_ALERTS_TOPIC=" + alerts);
+    need.push(want(ntfyUrl, "the ntfy address (step 8)"), want(topic, "the ntfy topic (step 8)"), alerts === null && "the alerts topic (check the entry)");
+    if (alerts && alerts === topic) { $("e-ntfy-alerts").textContent = "Use a different topic from the one for messages to you."; need.push("a separate alerts topic"); }
+  } else rows.push("NTFY_ALERTS_TOPIC=");
+
+  put("settings", [...heredoc("VB_SETTINGS", rows),
+                   "if systemctl is-active --quiet voice-bridge; then sudo systemctl restart voice-bridge; fi"], need);
+
+  // 5. install
+  put("prepare", ['sudo install -d -o "$(id -un)" -g "$(id -gn)" ' + APP + " &&",
+                  "git clone '" + repo + "' " + APP + " &&",
+                  "sudo bash " + APP + "/deploy/setup.sh"], [want(repo, "where to get Voice Bridge (step 1)")]);
+  put("start", ["sudo bash " + APP + "/deploy/deploy.sh &&",
+                "sudo bash " + APP + "/deploy/tailscale-publish.sh agent &&",
+                "sudo bash " + APP + "/deploy/tailscale-publish.sh alexa"]);
+
+  // 6. locks
+  const users = read("users", "ids", v => v.replace(/\s+/g, "")), devices = read("devices", "ids", v => v.replace(/\s+/g, ""));
+  put("lock", [...heredoc("VB_LOCK", ["ALEXA_USER_IDS=" + users, "ALEXA_DEVICE_IDS=" + devices]), "sudo systemctl restart voice-bridge"],
+      [users === null && "the userId (check the entry)", devices === null && "the deviceId (check the entry)",
+       users === "" && devices === "" && "a userId or deviceId from the log"]);
+
+  // 7. phone at home
+  const kind = $("home-kind").value;
+  const home = $("home-dir");
+  const defaults = { linux: "/opt/voice-bridge-presence", synology: "/volume1/voice-bridge" };
+  if (home.value.trim() === "" || Object.values(defaults).includes(home.value.trim())) home.value = defaults[kind];
+  const dir = read("home-dir", "dir", v => v.replace(/\/+$/, "") || v);
+  const phoneIp = read("phone-ip", "ip"), serverIp = read("server-ip", "ip"), minutes = number("minutes", 2, 240);
+  const mac = read("phone-mac", "mac", v => v.toLowerCase().replace(/-/g, ":"));
+  $("server-ip-opt").textContent = kind === "synology" ? "(recommended on a NAS)" : "(optional)";
+  $("w-p2").textContent = kind === "synology" ? "Synology NAS, SSH as root" : "Home machine, sh as root";
+  $("syno-cmd").textContent = "sh " + (dir || defaults.synology) + "/phone-home.sh";
+  if (on("presence")) {
+    put("p1", hush([...heredoc("VB_PHONE", ["PRESENCE_TOKEN=" + token, "PRESENCE_MINUTES=" + minutes]),
+                    "sudo systemctl restart voice-bridge"]), [minutes === null && "the minutes"]);
+    const script = $("phone-home").textContent.replace(/^\n/, "").replace(/\n*$/, "\n").split("\n").slice(0, -1);
+    const conf = ["PHONE_IP=" + phoneIp, "PHONE_MAC=" + mac, "URL_HOST=" + host, "URL_PORT=8449"]
+      .concat(serverIp ? ["SERVER_IP=" + serverIp] : [], ["PRESENCE_TOKEN=" + token]);
+    const cron = kind === "linux"
+      ? ['( crontab -l 2>/dev/null | grep -v phone-home.sh; echo "* * * * * sh $D/phone-home.sh >/dev/null 2>&1" ) | crontab -'] : [];
+    put("p2", ["(set +o history) 2>/dev/null && set +o history", "D='" + dir + "'", 'mkdir -p "$D" && chmod 700 "$D" && umask 077',
+               "cat > \"$D/phone-home.sh\" <<'VB_SCRIPT'", ...script, "VB_SCRIPT",
+               "cat > \"$D/phone-home.conf\" <<'VB_CONF'", ...conf, "VB_CONF", ...cron,
+               'sh "$D/phone-home.sh"', "(set -o history) 2>/dev/null && set -o history || :"],
+        [want(host, "the server's Tailscale name (step 1)"), want(phoneIp, "the phone's IP address"), want(mac, "the phone's MAC address"),
+         want(dir, "the folder"), serverIp === null && "the server's Tailscale IP (check the entry)"]);
+    put("p3", ["curl -s http://127.0.0.1:8094/healthz; echo", "",
+               "# only once that shows \"phone_home\":true", ...heredoc("VB_PHONE", ["REQUIRE_PRESENCE=1"]),
+               "sudo systemctl restart voice-bridge"]);
+  }
+
+  // 8. PC agents: one block per PC
+  const ssh = read("pc-ssh", "ssh");
+  const box = $("pc-blocks");
+  box.textContent = "";
+  for (const name of pcs) {
+    const missing = [want(host, "the server's Tailscale name (step 1)"), want(repo, "where to get Voice Bridge (step 1)"),
+                     ssh === null && "the SSH login (check the entry)"].filter(Boolean);
+    const text = ["git clone '" + repo + "' \"$env:USERPROFILE\\voice-bridge\"",
+                  'powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\\voice-bridge\\agent\\Install-VoiceBridgeAgent.ps1" -Url https://'
+                  + host + ":8449 -Name " + name + (ssh ? " -TokenFrom " + ssh : "")].join("\n");
+    const out = document.createElement("div");
+    out.className = "out";
+    const head = document.createElement("header");
+    const where = Object.assign(document.createElement("span"), { className: "where", textContent: "Windows PC, PowerShell" });
+    const title = Object.assign(document.createElement("span"), { className: "title", textContent: "Install on the " + (name === "pc" ? "desktop" : "laptop") });
+    head.append(where, title);
+    out.append(head);
+    if (missing.length) {
+      out.append(Object.assign(document.createElement("p"), { className: "need", textContent: "Still needed: " + missing.join(", ") + "." }));
+    } else {
+      const pre = Object.assign(document.createElement("pre"), { id: "o-pc-" + name, textContent: text });
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: "Copy" });
+      button.dataset.copy = pre.id;
+      head.append(button);
+      out.append(pre, Object.assign(document.createElement("p"), { className: "expect",
+        textContent: "Run after block D. Expect: WORKING: '" + name + "' is connected. Then play something and say \"Alexa, ask "
+                     + (invocation || "voice bridge") + " to pause the " + (name === "pc" ? "computer" : "laptop") + '".' }));
+    }
+    box.append(out);
+  }
+  if (on("x-pc") && !pcs.length) box.append(Object.assign(document.createElement("p"), { className: "err", textContent: "Tick at least one PC." }));
+
+  save();
+}
+
+// ---- remembering answers (never secrets) -------------------------------------------------------
+function save() {
+  try {
+    const kept = { keymode: radio("keymode") };
+    document.querySelectorAll("[data-save]").forEach(el => { kept[el.id] = el.type === "checkbox" ? el.checked : el.value; });
+    localStorage.setItem(KEY, JSON.stringify(kept));
+  } catch (e) { /* storage can be unavailable for a page opened from disk: the page works without it */ }
+}
+function restore() {
+  let kept = {};
+  try { kept = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { kept = {}; }
+  document.querySelectorAll("[data-save]").forEach(el => {
+    if (!(el.id in kept)) return;
+    if (el.type === "checkbox") el.checked = kept[el.id] === true; else el.value = String(kept[el.id]);
+  });
+  const mode = document.querySelector('input[name="keymode"][value="' + String(kept.keymode).replace(/[^a-z]/g, "") + '"]');
+  if (mode && mode.value !== "typed") mode.checked = true;
+  if (!$("tz").value) { try { $("tz").value = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* leave blank */ } }
+}
+
+// ---- copying ------------------------------------------------------------------------------------
+async function copy(text, button) {
+  let done = false;
+  try { await navigator.clipboard.writeText(text); done = true; } catch (e) {
+    const area = Object.assign(document.createElement("textarea"), { value: text });
+    area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.append(area); area.select();
+    try { done = document.execCommand("copy"); } catch (e2) { done = false; }
+    area.remove();
+  }
+  const label = button.textContent;
+  button.textContent = done ? "Copied" : "Select and copy by hand";
+  setTimeout(() => { button.textContent = label; }, 1600);
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.copy) copy($(button.dataset.copy).textContent + "\n", button);
+  if (button.id === "copy-model") {
+    const model = JSON.parse($("skill-model").textContent);
+    model.interactionModel.languageModel.invocationName = $("invocation").value.toLowerCase().replace(/\s+/g, " ").trim() || "voice bridge";
+    copy(JSON.stringify(model, null, 2) + "\n", button);
+  }
+  if (button.id === "new-token") { newToken(); render(); }
+  if (button.id === "clear") {
+    try { localStorage.removeItem(KEY); } catch (e) { /* nothing was kept */ }
+    $("form").reset(); newToken(); restore(); render();
+  }
+});
+
+newToken();
+restore();
+try {
+  const model = JSON.parse($("skill-model").textContent).interactionModel.languageModel;
+  $("model-info").textContent = model.intents.length + " intents, English (UK). Your name for it is filled in.";
+} catch (e) { $("model-info").textContent = "The model is missing from this page. Run python setup/build.py."; $("copy-model").disabled = true; }
+$("form").addEventListener("input", render);
+$("form").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

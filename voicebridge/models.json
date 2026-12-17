@@ -1,0 +1,12 @@
+{
+  "default": {"model": "opus", "effort": "medium"},
+  "models": {
+    "opus": "claude-opus-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "haiku": "claude-haiku-5-5",
+    "fable": "claude-fable-5-2"
+  },
+  "max_tokens": {"low": 4000, "medium": 8000, "high": 16000, "xhigh": 32000, "max": 32000},
+  "timeout": 180,
+  "web_search_max_uses": 3
+}

@@ -1,0 +1,7 @@
+# Versions the test suite was run against (Python 3.13, Dec 2026)
+anthropic==2.16.0
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+cryptography==50.0.2
+certifi
